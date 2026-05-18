@@ -9,10 +9,14 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+     public function up(): void
     {
         Schema::create('invoices', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('order_id')->constrained()->onDelete('cascade');
+            $table->string('invoice_number')->unique();
+            $table->decimal('total', 10, 2);
+            $table->timestamp('generated_at')->useCurrent();
             $table->timestamps();
         });
     }
